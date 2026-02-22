@@ -1,0 +1,41 @@
+datasource db {
+  provider = "postgresql" // Mudou de "mongodb" para "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Service {
+  id              String  @id @default(uuid()) // Mudou o formato do ID
+  name            String
+  description     String?
+  price           Float?
+  durationMinutes Int
+}
+
+model Appointment {
+  id              String  @id @default(uuid()) // Mudou o formato do ID
+  patientName     String
+  patientWhatsapp String?
+  patientEmail    String?
+  appointmentDate String
+  appointmentTime String
+  type            String?
+  notes           String?
+  status          String  @default("scheduled")
+  
+  // Anotações e Integração Google Calendar
+  sessionNotes    String?
+  googleEventId   String?
+  meetLink        String?
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
